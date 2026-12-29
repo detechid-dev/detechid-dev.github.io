@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Permohonan Penghapusan Akun - Wisma 13</title>
+  <style>
+    :root {
+      --bg-primary: #0B132B;
+      --bg-card: #1C2541;
+      --text-main: #E0E1DD;
+      --text-muted: #8D99AE;
+      --accent-gold: #F5C451;
+      --border-soft: #3A506B;
+      --danger: #E63946;
+      --success: #2A9D8F;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 32px 28px;
+    }
+    h1 {
+      color: var(--accent-gold);
+      font-size: 1.7rem;
+      border-bottom: 2px solid var(--accent-gold);
+      padding-bottom: 12px;
+      margin-top: 0;
+    }
+    h2 {
+      color: var(--accent-gold);
+      font-size: 1.25rem;
+      margin-top: 24px;
+    }
+    .method-box {
+      background: #0B132B;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .alert-box {
+      background: rgba(230, 57, 70, 0.15);
+      border-left: 4px solid var(--danger);
+      padding: 14px 18px;
+      border-radius: 4px;
+      margin: 20px 0;
+      color: #FFD1D1;
+      font-size: 0.95rem;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #1C2541;
+      border: 1px solid var(--border-soft);
+      color: #FFFFFF;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--accent-gold);
+      outline: none;
+    }
+    button {
+      background-color: var(--danger);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 16px;
+      font-size: 0.95rem;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    #status-msg {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      display: none;
+      font-size: 0.95rem;
+    }
+    .footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Permohonan Penghapusan Akun & Data</h1>
+    <p>Pengguna game <strong>Wisma 13: Bos Kos Simulator</strong> memiliki kendali penuh atas data mereka. Kami menyediakan dua metode penghapusan data secara transparan sesuai dengan kebijakan Google Play Developer Account Deletion.</p>
+    <div class="alert-box">
+      <strong>Masa Tenggang 7 Hari (Grace Period):</strong> Permohonan penghapusan tidak langsung memusnahkan data seketika. Sistem akan menandai akun Anda dalam status <code>pending_delete</code> selama 7 hari kalender. Anda dapat membatalkan penghapusan cukup dengan membuka kembali game dan login dalam periode tersebut. Setelah 7 hari, data akun akan dimusnahkan secara permanen dari basis data utama.
+    </div>
+    <div class="method-box">
+      <h2>Metode 1: Penghapusan Instan dari Dalam Aplikasi (Disarankan)</h2>
+      <p>Ini adalah cara tercepat dan otomatis tanpa memerlukan intervensi tim support manual:</p>
+      <ol>
+        <li>Buka game <strong>Wisma 13</strong> pada ponsel pintar Anda.</li>
+        <li>Buka menu <strong>Pengaturan</strong> (ikon roda gigi) di pojok kanan atas.</li>
+        <li>Pilih tab <strong>Akun & Data</strong>.</li>
+        <li>Klik tombol merah <strong>"Hapus Akun & Data Cloud"</strong>.</li>
+        <li>Sistem akan mengonfirmasi via dialog dan mengirim permintaan terotentikasi langsung ke endpoint server <code>DELETE /api/account</code> menggunakan Idempotency Key unik.</li>
+      </ol>
+    </div>
+    <div class="method-box">
+      <h2>Metode 2: Permohonan Melalui Formulir Web Interaktif API</h2>
+      <p>Jika aplikasi telah dihapus dari perangkat Anda, gunakan formulir di bawah ini untuk mengirim permohonan langsung ke endpoint backend Cloudflare Workers:</p>
+      <form id="delete-form">
+        <label for="uid">User ID / Guest ID Anda:</label>
+        <input type="text" id="uid" name="uid" placeholder="Dapat dilihat pada Tab 6 Info & Legal (cth: usr_a89f31c...)" required>
+        <label for="recovery_token">Token Pemulihan / Kode Kunci Akun (Opsional jika ada):</label>
+        <input type="text" id="recovery_token" name="recovery_token" placeholder="Salinan token akun unik Anda">
+        <label for="email">Alamat Email Korespondensi Anda:</label>
+        <input type="email" id="email" name="email" placeholder="nama@domain.com" required>
+        <label for="reason">Alasan Penghapusan (Opsional):</label>
+        <textarea id="reason" name="reason" rows="3" placeholder="Tulis alasan singkat Anda jika berkenan..."></textarea>
+        <button type="submit" id="submit-btn">Kirim Permintaan Penghapusan (API)</button>
+      </form>
+      <div id="status-msg"></div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 14px;">Alternatif fallback: Anda juga dapat menghubungi tim dukungan secara manual melalui email <a href="mailto:[GANTI_EMAIL_SUPPORT]?subject=Permohonan%20Penghapusan%20Akun%20Wisma%2013" style="color: var(--accent-gold);">[GANTI_EMAIL_SUPPORT]</a>.</p>
+    </div>
+    <script>
+      document.getElementById('delete-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('submit-btn');
+        const msg = document.getElementById('status-msg');
+        btn.disabled = true;
+        btn.innerText = 'Memproses...';
+        msg.style.display = 'none';
+        const payload = {
+          uid: document.getElementById('uid').value.trim(),
+          recovery_token: document.getElementById('recovery_token').value.trim() || undefined,
+          email: document.getElementById('email').value.trim(),
+          reason: document.getElementById('reason').value.trim()
+        };
+        try {
+          const res = await fetch('/api/account/request-delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            msg.style.backgroundColor = 'rgba(42, 157, 143, 0.2)';
+            msg.style.border = '1px solid var(--success)';
+            msg.style.color = '#A7F3D0';
+            msg.innerHTML = '<strong>Permohonan Diterima:</strong> Akun Anda telah dijadwalkan untuk dihapus dalam masa tenggang 7 hari. ID Tiket: ' + (data.ticket_id || 'REQ-' + Date.now());
+            msg.style.display = 'block';
+            document.getElementById('delete-form').reset();
+          } else {
+            throw new Error(data.message || 'Gagal memproses permohonan.');
+          }
+        } catch (err) {
+          msg.style.backgroundColor = 'rgba(230, 57, 70, 0.2)';
+          msg.style.border = '1px solid var(--danger)';
+          msg.style.color = '#FFD1D1';
+          msg.innerHTML = '<strong>Perhatian:</strong> ' + err.message + '. Silakan hubungi dukungan langsung via email [GANTI_EMAIL_SUPPORT].';
+          msg.style.display = 'block';
+        } finally {
+          btn.disabled = false;
+          btn.innerText = 'Kirim Permintaan Penghapusan (API)';
+        }
+      });
+    </script>
+    <h2>Rincian Teknis Data yang Dihapus & Dipertahankan</h2>
+    <ul>
+      <li><strong>Data yang Dimusnahkan Permanen:</strong> Rekaman profil pada Cloudflare D1 (tabel akun, progres quest, kosmetik), seluruh arsip penyimpanan awan <code>Cloud Save .json.gz</code> di Cloudflare R2, dan sesi autentikasi di Cloudflare KV.</li>
+      <li><strong>Data Pembelian Google Play:</strong> Riwayat transaksi moneter Google Play Billing tetap diarsipkan pada konsol Google Play merchant sesuai ketentuan perpajakan dan hukum perbankan yang berlaku.</li>
+      <li><strong>Catatan Anti-Abuse (Retensi Khusus):</strong> Hash satu arah non-PII (<code>claim_tombstones</code>) dipertahankan selama 180–365 hari untuk memastikan kuota kode promosi yang telah diambil tidak dieksploitasi ulang pasca-penghapusan. Hash ini tidak memuat nama, email, atau identitas perangkat Anda.</li>
+    </ul>
+    <div class="footer">
+      <p>Dukungan Pengembang: <a href="mailto:[GANTI_EMAIL_SUPPORT]">[GANTI_EMAIL_SUPPORT]</a> &bull; &copy; 2026 [GANTI_DENGAN_NAMA_STUDIO]</p>
+    </div>
+  </div>
+</body>
+</html>
