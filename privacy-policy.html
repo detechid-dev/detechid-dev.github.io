@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kebijakan Privasi - Wisma 13: Bos Kos Simulator</title>
+  <style>
+    :root {
+      --bg-primary: #0B132B;
+      --bg-card: #1C2541;
+      --text-main: #E0E1DD;
+      --text-muted: #8D99AE;
+      --accent-gold: #F5C451;
+      --border-soft: #3A506B;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 32px 28px;
+    }
+    h1 {
+      color: var(--accent-gold);
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--accent-gold);
+      padding-bottom: 12px;
+      margin-top: 0;
+    }
+    h2 {
+      color: var(--accent-gold);
+      font-size: 1.3rem;
+      margin-top: 28px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.05rem;
+      color: #FFFFFF;
+      margin-top: 18px;
+    }
+    p, li {
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    a {
+      color: var(--accent-gold);
+      text-decoration: underline;
+    }
+    .badge {
+      display: inline-block;
+      background: #0B132B;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Kebijakan Privasi</h1>
+
+
+
+
+
+
+<p><span class="badge">Versi Dokumen: V5.7.7 FINAL</span></p>
+    <p>Selamat datang di <strong>Wisma 13: Bos Kos Simulator</strong> ("Game"), yang dikembangkan dan dioperasikan oleh <strong>[GANTI_DENGAN_NAMA_STUDIO]</strong> ("Pengembang", "Kami"). Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, memproses, menyimpan, dan melindungi informasi Anda saat menggunakan aplikasi mobile dan layanan online terkait kami.</p>
+
+    <h2>1. Kontak Pengelola Data</h2>
+    <p>Jika Anda memiliki pertanyaan mengenai Kebijakan Privasi ini atau pemrosesan data pribadi Anda, Anda dapat menghubungi Petugas Perlindungan Data kami melalui email: <a href="mailto:[GANTI_EMAIL_SUPPORT]">[GANTI_EMAIL_SUPPORT]</a>.</p>
+
+    <h2>2. Data yang Dikumpulkan dan Tujuan Pemrosesan</h2>
+    <p>Kami menerapkan prinsip minimisasi data. Kami hanya mengumpulkan informasi teknis yang sangat diperlukan guna menjaga stabilitas permainan, validasi pencapaian, dan kepatuhan transaksi:</p>
+    <ul>
+      <li><strong>Anonymous Guest ID & Pengenal Perangkat:</strong> Nilai <code>device_hash</code> yang dienkripsi searah (one-way salt hash) pada perangkat untuk menghasilkan sesi guest anonim tanpa mengungkap identitas perangkat keras mentah (IMEI/MAC Address tidak pernah dikumpulkan). Digunakan untuk mencatat progres akun.</li>
+      <li><strong>Data Sinkronisasi Awan (Cloud Save):</strong> Berkas progres permainan terkompresi (<code>Cloud Save .json.gz</code>) yang diunggah secara berkala ke infrastruktur Cloudflare R2 untuk pencadangan status permainan, dekorasi kamar kos, dan level penyewa.</li>
+      <li><strong>Entitlement & Pembelian Dalam Aplikasi (IAP):</strong> Catatan token pembelian, riwayat transaksi produk digital, dan entitlement produk Google Play Billing yang divalidasi melalui Cloudflare Workers & Cloudflare D1. Kami tidak mengumpulkan, melihat, atau menyimpan informasi kartu kredit, rekening bank, maupun data instrumen finansial Anda. Seluruh transaksi pembayaran ditangani langsung oleh Google Play Store.</li>
+      <li><strong>Iklan & Advertising ID:</strong> Penayangan iklan reward dan interstitial menggunakan Google AdMob, AppLovin MAX, dan Unity Ads. SDK mediasi periklanan memproses Google Advertising ID (GAID) sesuai dengan preferensi privasi yang Anda tentukan melalui antarmuka UMP (User Messaging Platform) Consent SDK.</li>
+      <li><strong>Telemetri, Diagnostik Crash, dan Analitik:</strong> Log rekaman error crash melalui Firebase Crashlytics serta pencatatan insiden kritis menggunakan Sentry dengan tingkat sampling terkontrol (15%) guna mendeteksi kegagalan grafis WebGL/Babylon.js dan optimasi kinerja perangkat.</li>
+      <li><strong>Layanan Google Play Games (Opsional):</strong> ID pemain anonim yang disediakan Google saat Anda memilih untuk menghubungkan akun guna sinkronisasi pencapaian (Achievements) dan papan peringkat.</li>
+    </ul>
+
+    <h2>3. Retensi Data Khusus (Pencegahan Penyalahgunaan)</h2>
+    <p>Apabila Anda mengajukan permohonan penghapusan akun, seluruh data profil permainan, berkas simpanan di Cloudflare R2, dan sesi aktif di Cloudflare KV akan dihapus tuntas setelah masa tenggang pembatalan 7 (tujuh) hari berakhir.</p>
+    <p><strong>Pengungkapan Khusus:</strong> Untuk menjaga integritas sistem promosi dan mencegah eksploitasi ganda kode promo, rujukan pemain, atau bonus penyewa baru melalui tindakan instalasi ulang akun berulang kali, kami mempertahankan ringkasan hash kriptografis anonim non-PII (<code>claim_tombstones</code>) selama jangka waktu <strong>180 hingga 365 hari</strong> sejak tanggal penghapusan akun. Data hash ini tidak memuat identitas personal dan tidak dapat direkayasa balik untuk mengenali Anda kembali.</p>
+
+    <h2>4. Pembagian Wilayah Distribusi</h2>
+    <p>Layanan distribusi tahap awal game ini ditargetkan khusus untuk wilayah <strong>Republik Indonesia dan Asia Tenggara</strong>. Arsitektur data dan operasional game saat ini secara eksplisit mengecualikan pengguna dari yurisdiksi Uni Eropa (General Data Protection Regulation / GDPR), Britania Raya (UK-GDPR), serta Republik Korea (PIPA). Jika Anda mengakses layanan dari yurisdiksi yang dikecualikan tersebut, Anda memahami bahwa pemrosesan kepatuhan regional bersangkutan belum diaktifkan secara komersial.</p>
+
+    <h2>5. Hak Akses, Koreksi, dan Penghapusan Data</h2>
+    <p>Anda berhak untuk mengunduh salinan data game Anda, meminta koreksi status, atau menuntut penghapusan akun secara permanen setiap saat. Fasilitas permohonan penghapusan data mandiri telah disediakan di dalam menu game serta tautan portal resmi web: <a href="delete-account.html">Penghapusan Akun & Data (delete-account.html)</a>.</p>
+
+    <h2>6. Kebijakan Perlindungan Anak</h2>
+    <p>Game ini diberi rating konten 12+ dan ditargetkan untuk pengguna berusia 13 tahun ke atas. Game ini tidak memuat fitur ruang obrolan teks bebas antar pemain (no free-text player-to-player chat), forum terbuka, maupun sarana pengunggahan foto/suara antar pengguna. Kami tidak secara sadar mengumpulkan data dari anak-anak di bawah usia 13 tahun. Jika wali menemukan anak di bawah usia tersebut memberikan data, hubungi kami untuk tindakan pembersihan data segera.</p>
+
+    <h2>7. Standar Keamanan Data</h2>
+    <p>Kami menerapkan protokol keamanan industri berlapis: transmisi data wajib menggunakan enkripsi TLS 1.3, integrasi Android Keystore untuk penyimpanan kunci enkripsi lokal pada perangkat, serta validasi payload data Cloud Save menggunakan signature asimetris sebelum disimpan ke Cloudflare R2.</p>
+
+    <div class="footer">
+
+      <p>&copy; 2026 [GANTI_DENGAN_NAMA_STUDIO]. Seluruh hak cipta dilindungi undang-undang.</p>
+    </div>
+  </div>
+</body>
+</html>
